@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Professional split-pane Invoice Studio for real-time invoice generation and printing.">
+    <title>Invoice Studio | Professional Document Engine</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="app-container">
+        <!-- Editor Panel -->
+        <aside class="editor-panel">
+            <header class="editor-header" style="flex-wrap: wrap;">
+                <h1>Invoice Studio</h1>
+                <div style="display: flex; gap: 10px; align-items: center;">
+                    <span style="font-size: 0.7rem; font-weight: 500; color: var(--text-muted);">READY TO SEND</span>
+                    <a href="dashboard.html" class="btn btn-outline" style="padding: 4px 8px; font-size: 0.7rem; text-decoration: none;">Dashboard</a>
+                    <button id="sign-out-btn" class="btn btn-outline" style="padding: 4px 8px; font-size: 0.7rem;">Sign Out</button>
+                </div>
+            </header>
+            <!-- Seller Info -->
+            <section class="section-card">
+                <h2 class="section-title">Seller Information</h2>
+                <div class="input-grid">
+                    <div class="input-group">
+                        <label>Company Name</label>
+                        <input type="text" data-sync="seller-name" placeholder="Your Company Name">
+                    </div>
+                    <div class="input-group">
+                        <label>Business Nature (Subtitle)</label>
+                        <input type="text" data-sync="seller-subtitle" placeholder="MFRS OF : ...">
+                    </div>
+                    <div class="input-group">
+                        <label>Address</label>
+                        <input type="text" data-sync="seller-address" placeholder="Company Address">
+                    </div>
+                    <div class="input-group">
+                        <label>Email Address</label>
+                        <input type="text" data-sync="seller-email" placeholder="email@example.com">
+                    </div>
+                    <div style="display: flex; gap: 12px;">
+                        <div class="input-group" style="flex: 1;">
+                            <label>Mob. Numbers</label>
+                            <input type="text" data-sync="seller-mob" placeholder="98XXXXXXXX, 98XXXXXXXX">
+                        </div>
+                        <div class="input-group" style="flex: 1;">
+                            <label>Tele Fax</label>
+                            <input type="text" data-sync="seller-fax" placeholder="011-XXXXXXXX">
+                        </div>
+                    </div>
+                    <div style="display: flex; gap: 12px;">
+                        <div class="input-group" style="flex: 1;">
+                            <label>GSTIN NO</label>
+                            <input type="text" data-sync="seller-gstin" placeholder="07XXXXXXXXXXXXX">
+                        </div>
+                        <div class="input-group" style="flex: 1;">
+                            <label>PAN NO</label>
+                            <input type="text" data-sync="seller-pan" placeholder="XXXXXXXXXX">
+                        </div>
+                        <div class="input-group" style="width: 80px;">
+                            <label>State Code</label>
+                            <input type="text" data-sync="seller-statecode" placeholder="07">
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Receiver Info -->
+            <section class="section-card">
+                <h2 class="section-title">Receiver Details</h2>
+                <div class="input-grid">
+                    <div class="input-group">
+                        <label>Company/Name</label>
+                        <input type="text" data-sync="receiver-name" placeholder="ABC Corp Pvt Ltd">
+                    </div>
+                    <div class="input-group">
+                        <label>Address</label>
+                        <input type="text" data-sync="receiver-address" placeholder="123 Street, Area, City">
+                    </div>
+                    <div class="input-group">
+                        <label>GSTIN</label>
+                        <input type="text" data-sync="receiver-gstin" placeholder="07XXXXXXXXXXXXX">
+                    </div>
+                    <div style="display: flex; gap: 12px;">
+                        <div class="input-group" style="flex: 1;">
+                            <label>State</label>
+                            <input type="text" data-sync="receiver-state" value="Delhi">
+                        </div>
+                        <div class="input-group" style="width: 80px;">
+                            <label>Code</label>
+                            <input type="text" data-sync="receiver-statecode" value="07">
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Invoice Metadata -->
+            <section class="section-card">
+                <h2 class="section-title">Invoice Information</h2>
+                <div class="input-grid">
+                    <div style="display: flex; gap: 12px;">
+                        <div class="input-group" style="flex: 1;">
+                            <label>Invoice Number</label>
+                            <input type="text" data-sync="invoice-no" value="351">
+                        </div>
+                        <div class="input-group" style="flex: 1;">
+                            <label>Invoice Date</label>
+                            <input type="date" id="date-input" data-sync="invoice-date">
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label>Place of Supply</label>
+                        <input type="text" data-sync="invoice-supply" placeholder="State/City">
+                    </div>
+                    <div style="display: flex; gap: 12px;">
+                        <div class="input-group" style="flex: 1;">
+                            <label>Vehicle Number</label>
+                            <input type="text" data-sync="invoice-vehicle" placeholder="DL 01 XXXX">
+                        </div>
+                        <div class="input-group" style="flex: 1;">
+                            <label>Transport Mode</label>
+                            <input type="text" data-sync="invoice-mode" value="Road">
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Items -->
+            <section class="section-card">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+                    <h2 class="section-title" style="margin-bottom: 0;">Line Items</h2>
+                    <button class="btn btn-outline" style="padding: 6px 12px; font-size: 0.75rem;"
+                        onclick="addItemRow()">
+                        + Add New
+                    </button>
+                </div>
+                <div id="editor-items-list" class="items-list">
+                    <!-- Rows injected here -->
+                </div>
+            </section>
+
+            <!-- Taxes & Discounts -->
+            <section class="section-card">
+                <h2 class="section-title">Totals & Adjustments</h2>
+                <div class="input-grid">
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+                        <div class="input-group">
+                            <label>Discount (₹)</label>
+                            <input type="number" id="discount-val" value="0" step="0.01">
+                        </div>
+                        <div class="input-group">
+                            <label>Cartage (₹)</label>
+                            <input type="number" id="cartage-val" value="0" step="0.01">
+                        </div>
+                    </div>
+                    <div style="display: flex; gap: 8px;">
+                        <div class="input-group" style="flex: 1;">
+                            <label>SGST (%)</label>
+                            <input type="number" id="sgst-rate-val" value="9" step="0.1">
+                        </div>
+                        <div class="input-group" style="flex: 1;">
+                            <label>CGST (%)</label>
+                            <input type="number" id="cgst-rate-val" value="9" step="0.1">
+                        </div>
+                        <div class="input-group" style="flex: 1;">
+                            <label>IGST (%)</label>
+                            <input type="number" id="igst-rate-val" value="0" step="0.1">
+                        </div>
+                    </div>
+                    <div class="input-group" style="margin-top: 12px;">
+                        <label>Reverse Charges @GST</label>
+                        <input type="text" data-sync="reverse-charge" placeholder="N/A or Yes/No">
+                    </div>
+                </div>
+            </section>
+
+            <!-- Terms & Conditions -->
+            <section class="section-card">
+                <h2 class="section-title">Terms & Conditions</h2>
+                <div class="input-grid">
+                    <div class="input-group">
+                        <textarea data-sync="terms" rows="4">Goods once sold will not be taken back.
+All Disputes are subject to Delhi Jurisdiction only.
+Interest @ 24% p/a will be charged if payment not made within 30 days.</textarea>
+                    </div>
+                </div>
+            </section>
+
+            <div style="height: 40px;"></div> <!-- Spacer -->
+        </aside>
+
+        <!-- Preview Panel -->
+        <main class="preview-panel">
+            <nav class="preview-actions">
+                <button class="btn btn-primary" onclick="window.print()">
+                    <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+                    </svg>
+                    Print Invoice
+                </button>
+                <button class="btn btn-outline" style="border-radius: 100px;" onclick="resetForm()">
+                    Clear All Data
+                </button>
+            </nav>
+
+            <article id="invoice-doc" class="invoice-paper">
+                <header class="invoice-header">
+                    <div class="tax-label">TAX INVOICE</div>
+                    <div class="company-details">
+                        <div style="text-align: left;">
+                            GSTIN NO: <span id="view-seller-gstin"></span><br>
+                            PAN NO: <span id="view-seller-pan"></span><br>
+                            STATE CODE : <span id="view-seller-statecode"></span>
+                        </div>
+                        <div style="text-align: right;">
+                            Mob. <span id="view-seller-mob"></span><br>
+                            Tele Fax: <span id="view-seller-fax"></span>
+                        </div>
+                    </div>
+                    <h2 class="company-name" id="view-seller-name"></h2>
+                    <div class="company-subtitle" id="view-seller-subtitle"></div>
+                    <div class="company-address" id="view-seller-address"></div>
+                    <div class="company-address" style="font-size: 11px;">Email :- <span id="view-seller-email"></span>
+                    </div>
+                </header>
+
+                <div class="invoice-info-grid">
+                    <section class="receiver-side">
+                        <div
+                            style="font-weight: bold; border-bottom: 1px solid #000; margin-bottom: 5px; font-size: 12px;">
+                            Detail of Receiver</div>
+                        <div class="info-row"><span>Name:</span> <span id="view-receiver-name"></span></div>
+                        <div class="info-row"><span>Address:</span> <span id="view-receiver-address"></span></div>
+                        <div class="info-row"><span>GSTIN:</span> <span id="view-receiver-gstin"></span></div>
+                        <div class="info-row"><span>State/Code:</span> <span><span id="view-receiver-state"></span> /
+                                <span id="view-receiver-statecode"></span></span></div>
+                    </section>
+                    <section class="metadata-side">
+                        <div class="info-row"><span>Invoice No.:</span> <span id="view-invoice-no"
+                                style="font-weight: bold; font-size: 14px;"></span></div>
+                        <div class="info-row"><span>Dated:</span> <span id="view-invoice-date"></span></div>
+                        <div class="info-row"><span>Transport:</span> <span id="view-invoice-mode"></span></div>
+                        <div class="info-row"><span>Vehicle No.:</span> <span id="view-invoice-vehicle"></span></div>
+                        <div class="info-row"><span>Place of Supply:</span> <span id="view-invoice-supply"></span></div>
+                    </section>
+                </div>
+
+                <table class="items-table">
+                    <thead>
+                        <tr>
+                            <th width="40">Sr.</th>
+                            <th class="text-left">Descriptions</th>
+                            <th width="80">HSN</th>
+                            <th width="60">Qty</th>
+                            <th width="60">UOM</th>
+                            <th width="80">Rate</th>
+                            <th width="100">Total</th>
+                        </tr>
+                    </thead>
+                    <tbody id="preview-items-body">
+                        <!-- Lines injected -->
+                    </tbody>
+                </table>
+
+                <footer class="calc-grid">
+                    <div class="words-col">
+                        <div style="font-size: 12px;">
+                            <strong>Reverse Charges @GST:</strong> <span id="view-reverse-charge"></span>
+                        </div>
+                        <div style="margin-top: 20px;">
+                            <strong>Amount in Words:</strong><br>
+                            <span id="view-amount-words" style="font-style: italic; font-size: 13px;"></span>
+                        </div>
+                    </div>
+                    <div class="totals-col">
+                        <div class="total-line"><span>Sale Value:</span> <span id="view-sale-value">0.00</span></div>
+                        <div class="total-line"><span>Discount:</span> <span id="view-discount-amt">0.00</span></div>
+                        <div class="total-line"><span>Cartage:</span> <span id="view-cartage-amt">0.00</span></div>
+                        <div class="total-line"><span>Taxable Amnt:</span> <span id="view-taxable-amt">0.00</span></div>
+                        <div class="total-line"><span>SGST (<small><span id="view-sgst-rate"></span>%</small>):</span>
+                            <span id="view-sgst-amt">0.00</span></div>
+                        <div class="total-line"><span>CGST (<small><span id="view-cgst-rate"></span>%</small>):</span>
+                            <span id="view-cgst-amt">0.00</span></div>
+                        <div class="total-line"><span>IGST (<small><span id="view-igst-rate"></span>%</small>):</span>
+                            <span id="view-igst-amt">0.00</span></div>
+                        <div class="total-line"><span style="font-size: 15px;">GRAND TOTAL:</span> <span
+                                id="view-grand-total" style="font-size: 15px;">0.00</span></div>
+                    </div>
+                </footer>
+
+                <section class="invoice-footer">
+                    <div class="terms-box">
+                        <strong>Terms and Conditions:</strong>
+                        <ol id="view-terms" style="margin-left: 15px; margin-top: 5px;">
+                            <li>Goods once sold will not be taken back.</li>
+                            <li>All Disputes are subject to Delhi Jurisdiction only.</li>
+                            <li>Interest @ 24% p/a will be charged if payment not made within 30 days.</li>
+                        </ol>
+                        <div style="margin-top: 20px; border-top: 1px dotted #000; width: 120px; font-size: 10px;">
+                            Customer Signature</div>
+                    </div>
+                    <div class="sign-box">
+                        <strong style="font-size: 11px;">FOR <span id="view-seller-name-footer"></span></strong>
+                        <div class="auth-sign-area">
+                            Authorised Signatory<br>
+                            <span style="font-size: 9px; font-weight: normal;">[E & O.E.]</span>
+                        </div>
+                    </div>
+                </section>
+            </article>
+        </main>
+    </div>
+
+    <script type="module" src="script.js"></script>
+
+</body>
+
+</html>

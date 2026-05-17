@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Invoice Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="landing.css">
+    <style>
+        .dashboard-stats {
+            display: flex;
+            gap: 2rem;
+            margin-top: 3rem;
+            justify-content: flex-start;
+        }
+        .stat-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 1.5rem 2rem;
+            border-radius: 16px;
+            backdrop-filter: blur(10px);
+            text-align: left;
+            min-width: 200px;
+        }
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 0.5rem;
+        }
+        .stat-label {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .logout-btn {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        .logout-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+        #user-email-display {
+            color: rgba(255, 255, 255, 0.7);
+            margin-right: 1rem;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+    <!-- Ambient Background Glows -->
+    <div class="ambient-glow glow-1"></div>
+    <div class="ambient-glow glow-2"></div>
+
+    <nav class="navbar">
+        <div class="logo">
+            <span class="logo-icon">⌘</span>
+            Invoice Studio
+        </div>
+        <div class="nav-links" style="align-items: center; display: flex;">
+            <span id="user-email-display">Loading...</span>
+            <button id="logout-btn" class="logout-btn">Log Out</button>
+        </div>
+    </nav>
+
+    <main class="hero">
+        <div class="hero-content">
+            <div class="badge">Welcome to your Workspace</div>
+            <h1 class="title">Your <span>Dashboard.</span></h1>
+            <p class="subtitle">Manage your billing process, create new invoices, and track your business all in one place.</p>
+            <div class="cta-group">
+                <a href="bill+.html" class="btn btn-primary btn-lg">
+                    Create New Bill
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                </a>
+            </div>
+
+            <div class="dashboard-stats">
+                <div class="stat-card">
+                    <div class="stat-value">0</div>
+                    <div class="stat-label">Total Invoices</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">₹0</div>
+                    <div class="stat-label">Total Revenue</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="hero-visual">
+            <div class="glass-card mockup-card">
+                <div class="mockup-header">
+                    <div class="mockup-dots"><span></span><span></span><span></span></div>
+                    <div class="mockup-title">Recent Activity</div>
+                </div>
+                <div class="mockup-body" style="text-align: center; color: rgba(255,255,255,0.5); padding: 2rem 0;">
+                    <p>No recent invoices found.</p>
+                    <p style="font-size: 0.8rem; margin-top: 0.5rem;">Create your first bill to see activity here.</p>
+                </div>
+            </div>
+            <!-- Decorative floating elements -->
+            <div class="floating-badge badge-1">Secure <br> Cloud Sync</div>
+            <div class="floating-badge badge-2">GST <br> Ready</div>
+        </div>
+    </main>
+
+    <script type="module">
+        import { auth } from './firebase-config.js';
+        import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+
+        const userEmailDisplay = document.getElementById('user-email-display');
+        const logoutBtn = document.getElementById('logout-btn');
+
+        // Check authentication state
+        onAuthStateChanged(auth, (user) => {
+            if (user) {
+                // User is signed in
+                userEmailDisplay.textContent = user.email;
+            } else {
+                // User is signed out, redirect to login
+                window.location.href = 'index.html';
+            }
+        });
+
+        // Handle Logout
+        logoutBtn.addEventListener('click', () => {
+            signOut(auth).then(() => {
+                window.location.href = 'index.html';
+            }).catch((error) => {
+                console.error('Sign Out Error', error);
+            });
+        });
+
+        // Simple ambient glow follow mouse effect
+        document.addEventListener('mousemove', (e) => {
+            const glow1 = document.querySelector('.glow-1');
+            const glow2 = document.querySelector('.glow-2');
+            
+            if(glow1 && glow2) {
+                const x1 = e.clientX * 0.05;
+                const y1 = e.clientY * 0.05;
+                const x2 = -e.clientX * 0.03;
+                const y2 = -e.clientY * 0.03;
+                
+                glow1.style.transform = `translate(${x1}px, ${y1}px)`;
+                glow2.style.transform = `translate(${x2}px, ${y2}px)`;
+            }
+        });
+    </script>
+</body>
+</html>
